@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今晚干嘛 - 30 秒把纠结变成已决定的计划</title>
+<meta name="description" content="今晚干嘛是交互式娱乐决策器。用 6 步画出今晚画像，再用转盘、盲盒、抽签、人设抽卡等玩法，从 69 个活动中生成你的今晚方案。">
+<meta name="keywords" content="今晚干嘛,今晚做什么,娱乐决策,片荒,游戏推荐,歌单推荐,周末计划,抽签,盲盒,转盘,今日周报,解压活动">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#EAF1F8">
+<link rel="canonical" href="https://tonight-do.app.workbuddy.host/?sharecode=IUKUPQHXXA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="今晚干嘛">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://tonight-do.app.workbuddy.host/?sharecode=IUKUPQHXXA">
+<meta property="og:title" content="今晚干嘛 - 30 秒决定今晚">
+<meta property="og:description" content="6 步画像 + 8 种决策方式，从 69 个具体活动里决定你的今晚。">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="今晚干嘛 - 30 秒决定今晚">
+<meta name="twitter:description" content="6 步画像 + 8 种决策方式，从 69 个具体活动里决定你的今晚。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"今晚干嘛","url":"https://tonight-do.app.workbuddy.host/?sharecode=IUKUPQHXXA","description":"6 步画像与游戏化决策生成今晚活动方案","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"featureList":"命运转盘,盲盒,PK淘汰,抽签筒,人设抽卡,心动滑卡,猜拳决定,直接推荐,邮件周报"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"今晚干嘛是什么？","acceptedAnswer":{"@type":"Answer","text":"一个把娱乐选择成本降到 30 秒的交互式决策器。"}},{"@type":"Question","name":"有多少活动？","acceptedAnswer":{"@type":"Answer","text":"69 个具体活动，覆盖电影、体育、游戏、音乐、美食、轻学习、创作、社交、户外和放松。"}},{"@type":"Question","name":"今晚干嘛免费吗？","acceptedAnswer":{"@type":"Answer","text":"核心玩法免费，无需注册；Pro 是可选的高级层，目前为预览。"}},{"@type":"Question","name":"有哪些决策玩法？","acceptedAnswer":{"@type":"Answer","text":"命运转盘、惊喜盲盒、PK 淘汰、抽签筒、人设抽卡、心动滑卡、猜拳决定和直接推荐。"}},{"@type":"Question","name":"今晚周报是什么？","acceptedAnswer":{"@type":"Answer","text":"今晚周报，每周精选已验证的今晚方案与你的决策画像。"}}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<style>
+:root{--ink:#1B2738;--muted:#607086;--blue:#1E6FB8;--deep:#0F4C8A;--line:rgba(255,255,255,.75)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#EAF1F8;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(85px);opacity:.5;z-index:-1;pointer-events:none}.b1{width:430px;height:430px;background:#83B5E8;top:-120px;left:-90px}.b2{width:520px;height:520px;background:#A9D9C9;top:160px;right:-180px}.b3{width:400px;height:400px;background:#EBC9D8;bottom:-140px;left:18%}
+.glass{position:relative;background:linear-gradient(140deg,rgba(255,255,255,.8),rgba(255,255,255,.44));backdrop-filter:blur(26px) saturate(175%);-webkit-backdrop-filter:blur(26px) saturate(175%);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 55px rgba(24,52,92,.13),inset 0 1px 0 rgba(255,255,255,.95)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,transparent 18%,rgba(255,255,255,.5) 40%,transparent 58%);opacity:.6}.glass>*{position:relative;z-index:1}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}.screen{display:none;animation:fade .35s ease}.screen.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.brand{font-size:15px;font-weight:700;color:var(--deep)}.step-label{font-size:12px;color:var(--muted)}
+.bar{height:7px;border-radius:99px;background:rgba(255,255,255,.55);overflow:hidden;margin-bottom:18px;box-shadow:inset 0 1px 3px rgba(30,60,100,.1)}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5AA0D8,#1E6FB8);border-radius:99px;transition:width .4s}
+.card{padding:28px}.hero{padding:48px 32px;text-align:center}.hero h1{font-size:40px;margin:0 0 10px;letter-spacing:-1.5px;background:linear-gradient(100deg,#173A5E,#3E7FB8 35%,#A9CCE8 55%,#2A6BA8 75%,#123F6C);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:14px;margin:0 0 26px}
+h2.q{font-size:24px;margin:0 0 6px;letter-spacing:-.4px}.sub{font-size:12px;color:var(--muted);margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:13px;padding:9px 13px;border-radius:12px;cursor:pointer;user-select:none;border:1px solid rgba(255,255,255,.85);background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(230,240,250,.6));box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(24,52,92,.07);color:var(--muted);transition:.15s}.chip:hover{transform:translateY(-1px);color:var(--deep)}.chip.on{background:linear-gradient(180deg,#E9F3FF,#C9E1F8);border-color:rgba(30,111,184,.45);color:var(--deep);font-weight:600;box-shadow:inset 0 1px 0 #fff,0 5px 14px rgba(30,111,184,.16)}
+.field{margin-bottom:22px}.label{font-size:12px;color:var(--muted);margin-bottom:8px}
+.btn{border:1px solid rgba(255,255,255,.85);border-radius:12px;padding:11px 16px;font-size:13px;font-weight:600;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(230,240,250,.78));box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(24,52,92,.1);color:var(--ink);transition:.16s}.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn.primary{background:linear-gradient(180deg,#4B93CE,#1E6FB8);color:#fff;border-color:rgba(255,255,255,.5)}.btn.gold{background:linear-gradient(180deg,#F6DFA6,#D9AC4C);color:#4A3405}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}.nav .btn{min-width:110px}.nav .right{margin-left:auto}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.game{border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:16px 8px;cursor:pointer;text-align:center;background:linear-gradient(155deg,rgba(255,255,255,.88),rgba(224,237,250,.62));box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(24,52,92,.1);transition:.18s}.game:hover{transform:translateY(-3px)}.game b{display:block;font-size:13px;margin-top:7px}.game small{color:var(--muted);font-size:10px}.gicon{width:32px;height:32px;margin:auto;border-radius:10px;background:linear-gradient(145deg,#fff,#D9E9F8);display:flex;align-items:center;justify-content:center;color:var(--deep);font-weight:700;font-size:13px;border:1px solid #fff}
+#gameStage{margin-top:20px;padding:18px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);display:none}#gameStage.show{display:block}#gameStage h3{font-size:15px;margin:0 0 4px}#gameStage p{font-size:12px;color:var(--muted);margin:0 0 16px}
+.wheel-wrap{position:relative;width:280px;height:280px;margin:0 auto 14px}#wheel{width:280px;height:280px;border-radius:50%;border:3px solid #fff;box-shadow:0 10px 28px rgba(24,52,92,.2)}.pointer{position:absolute;top:-9px;left:50%;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:16px solid var(--blue);z-index:2}
+.box3d{width:150px;height:150px;margin:0 auto 14px;border-radius:20px;background:linear-gradient(145deg,#fff,#C9E1F8);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 12px 25px rgba(30,111,184,.2);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:var(--deep);cursor:pointer;transition:transform .45s;padding:16px;text-align:center}.box3d.flip{transform:rotateY(180deg);font-size:15px;background:linear-gradient(145deg,#fff,#DAF2EA);color:#127A63}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pk button{padding:16px 10px;min-height:84px;border-radius:14px;border:1px solid rgba(255,255,255,.9);background:#fff;cursor:pointer;font-size:13px}.pk button:hover{background:#DCEBFA}
+.sticks{display:flex;justify-content:center;gap:12px;margin-bottom:14px}.stick{width:48px;height:130px;border-radius:11px;background:linear-gradient(180deg,#FBF6E8,#E7D3A6);border:1px solid #fff;box-shadow:0 8px 18px rgba(120,85,20,.14);cursor:pointer;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:12px;color:#6B4B0A}.stick:hover{transform:translateY(-7px)}
+.cardflip{width:180px;height:230px;margin:0 auto 14px;perspective:900px;cursor:pointer}.cardflip-inner{width:100%;height:100%;position:relative;transition:transform .7s;transform-style:preserve-3d}.cardflip.on .cardflip-inner{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;border:1px solid #fff;box-shadow:0 12px 26px rgba(24,52,92,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}.back{background:linear-gradient(145deg,#2E6DA8,#123F6C);color:#EAF3FC}.front{background:linear-gradient(145deg,#fff,#E4F0FB);transform:rotateY(180deg)}
+.rps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rps button{padding:14px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.9);background:#fff;cursor:pointer;font-weight:600}
+.badge{font-size:11px;padding:4px 10px;border-radius:99px;background:#DCEBFA;color:var(--deep);display:inline-block}.badge.teal{background:#DAF2EA;color:#127A63}.badge.gold{background:#F9EBC8;color:#8A620D}.badge.new{background:#F8E3EC;color:#B85077}
+.result-title{font-size:26px;margin:10px 0 8px}.meta{font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}.why{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.68);font-size:13px;color:#3A4657}.why b{color:var(--deep)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.actions .btn{flex:1;min-width:110px}.alts{margin-top:20px}.alt{padding:10px 13px;border-radius:12px;background:rgba(255,255,255,.55);margin-bottom:6px;font-size:13px;display:flex;justify-content:space-between;gap:10px}.alt span:last-child{color:var(--muted);font-size:11px;white-space:nowrap}
+.news{padding:20px;margin-top:18px;border-radius:18px;background:linear-gradient(135deg,rgba(249,235,200,.72),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.9)}.news h3{font-size:14px;margin:0 0 6px;color:#6B4B0A}.news p{font-size:12px;color:#6B5B34;margin:0 0 12px}.inline{display:flex;gap:8px;flex-wrap:wrap}input[type=email]{flex:1;min-width:150px;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.7);font-size:13px;outline:none}input[type=email]:focus{border-color:var(--blue)}
+.mailmock{border:1px solid rgba(255,255,255,.9);border-radius:16px;background:rgba(255,255,255,.72);padding:18px;margin:16px 0}.mailmock .mh{font-size:11px;color:var(--muted);border-bottom:1px solid rgba(30,60,100,.08);padding-bottom:10px;margin-bottom:12px}.mailmock h4{font-size:18px;margin:0 0 10px}.mailmock ul{font-size:13px;line-height:1.9;padding-left:18px;margin:0}
+.qa{border-top:1px solid rgba(255,255,255,.8);padding:10px 0}.qa h4{font-size:13px;margin:0 0 4px}.qa p{font-size:12px;color:var(--muted);margin:0}
+.confetti{position:fixed;top:-18px;width:8px;height:14px;border-radius:2px;z-index:99;pointer-events:none;animation:fall 2.1s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
+.msg{font-size:12px;margin-top:10px;min-height:18px;color:var(--deep)}footer{text-align:center;font-size:11px;color:var(--muted);margin-top:24px}
+@media(max-width:620px){.games{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:31px}h2.q{font-size:20px}.card{padding:22px}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+  <div class="top"><div class="brand">今晚干嘛</div><div class="step-label" id="stepLabel">交互决策器</div></div>
+  <div class="bar" id="barWrap" style="display:none"><i id="barFill"></i></div>
+
+  <section class="screen active" data-step="0">
+    <div class="card glass hero">
+      <h1>今晚干嘛</h1>
+      <p>6 步画出今晚画像 · 8 种玩法决定 · 69 个具体活动</p>
+      <button class="btn primary" id="startBtn" style="min-width:200px;padding:14px">开始决定今晚</button>
+      <div style="margin-top:18px;font-size:11px;color:var(--muted)">无需注册 · 核心玩法免费 · 结果可分享</div>
+    </div>
+  </section>
+
+  <section class="screen" data-step="1"><div class="card glass">
+    <h2 class="q">第一步：今晚有多少时间和预算？</h2><p class="sub">决定你能在多大的范围里折腾。</p>
+    <div class="field"><div class="label">可用时间</div><div class="chips" data-group="time"><div class="chip" data-value="15">15 分钟</div><div class="chip" data-value="30">30 分钟</div><div class="chip on" data-value="60">60 分钟</div><div class="chip" data-value="120">2 小时</div><div class="chip" data-value="240">一整晚</div></div></div>
+    <div class="field"><div class="label">预算</div><div class="chips" data-group="budget"><div class="chip" data-value="0">不花钱</div><div class="chip" data-value="50">50 内</div><div class="chip" data-value="150">150 内</div><div class="chip" data-value="300">300 内</div><div class="chip on" data-value="999">不限</div></div></div>
+    <div class="nav"><button class="btn" data-go="0">上一步</button><button class="btn primary right" data-go="2">下一步</button></div>
+  </div></section>
+
+  <section class="screen" data-step="2"><div class="card glass">
+    <h2 class="q">第二步：和谁？还有多少电？</h2><p class="sub">社交电量和体力，比时间表更诚实。</p>
+    <div class="field"><div class="label">和谁</div><div class="chips" data-group="people"><div class="chip on" data-value="solo">独自</div><div class="chip" data-value="pair">两人</div><div class="chip" data-value="group">多人</div></div></div>
+    <div class="field"><div class="label">精力值</div><div class="chips" data-group="energy"><div class="chip" data-value="high">满格</div><div class="chip on" data-value="mid">一半</div><div class="chip" data-value="low">快没电</div></div></div>
+    <div class="field"><div class="label">社交电量</div><div class="chips" data-group="social"><div class="chip" data-value="alone">只想独处</div><div class="chip on" data-value="optional">都行</div><div class="chip" data-value="crowd">必须热闹</div></div></div>
+    <div class="nav"><button class="btn" data-go="1">上一步</button><button class="btn primary right" data-go="3">下一步</button></div>
+  </div></section>
+
+  <section class="screen" data-step="3"><div class="card glass">
+    <h2 class="q">第三步：你现在的心情，和今天发生的事</h2><p class="sub">这两项最能改变推荐结果。</p>
+    <div class="field"><div class="label">心情</div><div class="chips" data-group="mood"><div class="chip on" data-value="relax">想放松</div><div class="chip" data-value="excited">想热血</div><div class="chip" data-value="focus">想沉浸</div><div class="chip" data-value="social">想社交</div><div class="chip" data-value="down">有点低落</div><div class="chip" data-value="move">想动起来</div><div class="chip" data-value="bored">无聊</div><div class="chip" data-value="scared">想被吓到</div><div class="chip" data-value="curious">想学东西</div><div class="chip" data-value="warm">想被治愈</div><div class="chip" data-value="angry">想发火</div><div class="chip" data-value="laugh">想笑</div><div class="chip" data-value="romantic">想浪漫</div></div></div>
+    <div class="field"><div class="label">今天发生了什么</div><div class="chips" data-group="event"><div class="chip on" data-value="normal">普通一天</div><div class="chip" data-value="overtime">加班很累</div><div class="chip" data-value="angry">被气到</div><div class="chip" data-value="win">小有成就</div><div class="chip" data-value="celebrate">想庆祝</div><div class="chip" data-value="friend">朋友约我</div><div class="chip" data-value="payday">发工资</div><div class="chip" data-value="monday">周一焦虑</div><div class="chip" data-value="breakup">分手了</div><div class="chip" data-value="exam">考过了</div><div class="chip" data-value="praised">被夸了</div><div class="chip" data-value="sick">身体不舒服</div><div class="chip" data-value="anniversary">纪念日</div><div class="chip" data-value="weekend">周末了</div><div class="chip" data-value="bored">无聊到爆</div></div></div>
+    <div class="nav"><button class="btn" data-go="2">上一步</button><button class="btn primary right" data-go="4">下一步</button></div>
+  </div></section>
+
+  <section class="screen" data-step="4"><div class="card glass">
+    <h2 class="q">第四步：想要什么感觉，在哪里玩？</h2><p class="sub">感觉和场景决定方案的气质。</p>
+    <div class="field"><div class="label">今晚想要的感觉</div><div class="chips" data-group="taste"><div class="chip" data-value="laugh">笑出来</div><div class="chip" data-value="cry">哭一场</div><div class="chip" data-value="learn">学到东西</div><div class="chip on" data-value="empty">放空</div><div class="chip" data-value="scared">刺激一下</div><div class="chip" data-value="win">赢一把</div><div class="chip" data-value="romantic">浪漫一点</div><div class="chip" data-value="warm">被治愈</div></div></div>
+    <div class="field"><div class="label">场景</div><div class="chips" data-group="scene"><div class="chip on" data-value="home">家里</div><div class="chip" data-value="nearby">家附近</div><div class="chip" data-value="city">市中心</div><div class="chip" data-value="outdoor">户外</div><div class="chip" data-value="any">都行</div></div></div>
+    <div class="field"><div class="label">设备</div><div class="chips" data-group="device"><div class="chip" data-value="phone">手机</div><div class="chip" data-value="pc">电脑</div><div class="chip" data-value="tv">电视</div><div class="chip on" data-value="any">都行</div></div></div>
+    <div class="nav"><button class="btn" data-go="3">上一步</button><button class="btn primary right" data-go="5">下一步</button></div>
+  </div></section>
+
+  <section class="screen" data-step="5"><div class="card glass">
+    <h2 class="q">第五步：愿意考虑哪些类型？</h2><p class="sub">取消勾选，推荐会更聚焦。</p>
+    <div class="field"><div class="chips" data-group="cats"><div class="chip on" data-value="movie">电影/剧</div><div class="chip on" data-value="sport">体育</div><div class="chip on" data-value="game">游戏</div><div class="chip on" data-value="music">音乐</div><div class="chip on" data-value="food">美食</div><div class="chip on" data-value="learn">轻学习</div><div class="chip on" data-value="create">创作</div><div class="chip on" data-value="social">社交</div><div class="chip on" data-value="outdoor">户外</div><div class="chip on" data-value="chill">放松</div></div></div>
+    <button class="btn" id="randomBtn">帮我随机填一份</button>
+    <div class="nav"><button class="btn" data-go="4">上一步</button><button class="btn primary right" data-go="6">下一步：选玩法</button></div>
+  </div></section>
+
+  <section class="screen" data-step="6"><div class="card glass">
+    <h2 class="q">第六步：怎么决定？</h2><p class="sub">别想了，选一个玩法，让运气替你拍板。</p>
+    <div class="games">
+      <div class="game" data-game="spin"><div class="gicon">◎</div><b>命运转盘</b><small>转一下就定</small></div>
+      <div class="game" data-game="box"><div class="gicon">▣</div><b>惊喜盲盒</b><small>先猜后揭晓</small></div>
+      <div class="game" data-game="pk"><div class="gicon">VS</div><b>PK 淘汰</b><small>三选定局</small></div>
+      <div class="game" data-game="draw"><div class="gicon">签</div><b>抽签筒</b><small>上上签随机</small></div>
+      <div class="game" data-game="card"><div class="gicon">★</div><b>人设抽卡</b><small>SSR 人设</small></div>
+      <div class="game" data-game="swipe"><div class="gicon">♡</div><b>心动滑卡</b><small>喜欢就留下</small></div>
+      <div class="game" data-game="rps"><div class="gicon">✊</div><b>猜拳决定</b><small>跟今晚赌一把</small></div>
+      <div class="game" data-game="direct"><div class="gicon">→</div><b>直接推荐</b><small>跳过游戏</small></div>
+    </div>
+    <div id="gameStage"></div>
+    <div class="nav"><button class="btn" data-go="5">上一步</button></div>
+  </div></section>
+
+  <section class="screen" data-step="7"><div class="card glass">
+    <div id="resultBox" style="display:none">
+      <div><span class="badge" id="catBadge"></span> <span class="badge teal" id="modeBadge"></span> <span class="badge gold" id="proBadge" style="display:none">Pro</span> <span class="badge new" id="newBadge" style="display:none">NEW</span></div>
+      <h2 class="result-title" id="resultTitle"></h2>
+      <div class="meta"><span id="metaTime"></span><span id="metaCost"></span><span id="metaPeople"></span></div>
+      <div class="why"><b>为什么适合今晚：</b><span id="resultWhy"></span></div>
+      <div class="actions"><button class="btn primary" id="goBtn">一键开始</button><button class="btn" id="rerollBtn">换一个</button><button class="btn" id="copyBtn">复制文案</button></div>
+      <div class="alts"><h3 style="font-size:12px;color:var(--muted)">备选方案</h3><div id="alts"></div></div>
+      <div class="news">
+        <h3>把这张决定卡寄到邮箱</h3>
+        <p>订阅《今晚周报》：每周 5 个已验证方案 + 你的决策画像。订阅即解锁无限重抽。</p>
+        <form class="inline" id="subForm"><input type="email" id="emailInput" placeholder="你的邮箱" required><button class="btn primary" type="submit">订阅并解锁</button></form>
+        <div class="msg" id="subMsg"></div>
+      </div>
+      <div class="nav"><button class="btn" data-go="6">换玩法</button><button class="btn" data-go="8">看看周报长什么样</button><button class="btn primary right" id="againBtn">再决定一次</button></div>
+    </div>
+  </div></section>
+
+  <section class="screen" data-step="8"><div class="card glass">
+    <h2 class="q">《今晚周报》第 0 期预览</h2><p class="sub">不是营销邮件，是一份能直接照做的清单。</p>
+    <div class="mailmock">
+      <div class="mh">发件人：Jarvis · 主题：你的今晚，不用再想了</div>
+      <h4>本周 5 个已验证的今晚</h4>
+      <ul><li>加班到很晚：30 分钟喜剧重刷 + 热水澡</li><li>想庆祝：Livehouse 或朋友开黑</li><li>一个人低落：治愈动画 + 整张专辑</li><li>无聊到爆：Roguelike + 夜宵</li><li>纪念日：影院新片 + 一顿像样的饭</li></ul>
+    </div>
+    <form class="inline" id="subForm2"><input type="email" id="emailInput2" placeholder="你的邮箱" required><button class="btn primary" type="submit">订阅第 1 期</button></form>
+    <div class="msg" id="subMsg2"></div>
+    <div style="margin-top:22px">
+      <div class="qa"><h4>支持哪些活动？</h4><p>十大类、69 个具体活动，每天还会新增。</p></div>
+      <div class="qa"><h4>要注册或付费吗？</h4><p>不用。核心玩法免费，Pro 是可选的高级层。</p></div>
+      <div class="qa"><h4>推荐依据是什么？</h4><p>11 维画像共同打分，不是随机乱推。</p></div>
+    </div>
+    <div class="nav"><button class="btn" data-go="7">返回结果</button><button class="btn primary right" data-go="0">重新开始</button></div>
+  </div></section>
+
+  <footer>今晚干嘛 · Jarvis for Boss · 交互版</footer>
+</div>
+
+<script src="./activities.js"></script>
+<script>
+const cloud=window.WorkBuddyCloud?WorkBuddyCloud.createWorkBuddyCloud({endpoint:"https://tonight-do.app.workbuddy.host",oauthRelayBaseUrl:"https://www.workbuddy.cn/v2/as/genie-baas/oauth",publishableKey:"wbpk_UEj3lwCZ012XQcTmNaTu2Q_dm60NjiGyxHgNkN2Zz1vvvA8lFIEE7pk"}):null;
+const catName={movie:"电影/剧",sport:"体育",game:"游戏",music:"音乐",food:"美食",learn:"轻学习",create:"创作",social:"社交",outdoor:"户外",chill:"放松"};
+const peopleName={solo:"一个人",pair:"两个人",group:"几个人"};
+const state={time:60,budget:999,people:"solo",energy:"mid",social:"optional",mood:"relax",event:"normal",taste:"empty",scene:"home",device:"any",cats:new Set(Object.keys(catName))};
+let current=null,pool=[],rerolls=3,subscribed=false;
+const screens=[...document.querySelectorAll('.screen')];
+function go(step){
+  screens.forEach(s=>s.classList.toggle('active',Number(s.dataset.step)===step));
+  document.getElementById('barWrap').style.display=step===0?'none':'block';
+  document.getElementById('barFill').style.width=Math.min(100,step/8*100)+'%';
+  document.getElementById('stepLabel').textContent=step===0?'交互决策器':step===8?'周报预览':'第 '+step+' / 7 步';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('startBtn').onclick=()=>go(1);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(Number(b.dataset.go)));
+function setChip(group,value){
+  const g=document.querySelector('.chips[data-group="'+group+'"]');if(!g)return;
+  const t=g.querySelector('.chip[data-value="'+value+'"]');if(!t)return;
+  g.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));t.classList.add('on');
+  if(group==='cats')state.cats=new Set([...g.querySelectorAll('.chip.on')].map(c=>c.dataset.value));
+  else state[group]=(group==='time'||group==='budget')?Number(value):value;
+}
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(!c)return;const k=g.dataset.group;
+  if(k==='cats'){c.classList.toggle('on');state.cats=new Set([...g.querySelectorAll('.chip.on')].map(x=>x.dataset.value));}
+  else setChip(k,c.dataset.value);
+}));
+document.getElementById('randomBtn').onclick=()=>{
+  const o={time:[15,30,60,120,240],budget:[0,50,150,300,999],people:['solo','pair','group'],energy:['high','mid','low'],social:['alone','optional','crowd'],mood:['relax','excited','focus','social','down','move','bored','scared','curious','warm','angry','laugh','romantic'],event:['normal','overtime','angry','win','celebrate','friend','payday','monday','breakup','exam','praised','sick','anniversary','weekend','bored'],taste:['laugh','cry','learn','empty','scared','win','romantic','warm'],scene:['home','nearby','city','outdoor','any'],device:['phone','pc','tv','any']};
+  Object.keys(o).forEach(k=>setChip(k,o[k][Math.floor(Math.random()*o[k].length)]));
+};
+function candidates(){
+  return (window.ACTS||[]).map(a=>{
+    if(a.time>state.time+15)return null;
+    if(state.budget!==999&&a.cost>state.budget)return null;
+    if(!a.crowd.includes(state.people))return null;
+    let s=0;s+=state.cats.has(a.cat)?3:-9;
+    if(a.mood.includes(state.mood))s+=5;if(a.event.includes(state.event))s+=3;if(a.taste.includes(state.taste))s+=3;
+    if(a.energy.includes(state.energy))s+=3;else s-=2;if(a.social.includes(state.social))s+=3;else s-=2;
+    if(state.scene==='any'||a.scene.includes(state.scene))s+=2;else s-=1;
+    if(state.device==='any'||a.device.includes(state.device))s+=1;
+    return {...a,score:s+Math.random()};
+  }).filter(Boolean).sort((a,b)=>b.score-a.score);
+}
+function linkOf(a){const q=encodeURIComponent(a.q||a.title);if(a.cat==='movie')return'https://search.douban.com/movie/subject_search?search_text='+q;if(a.cat==='game')return'https://store.steampowered.com/search/?term='+q;if(a.cat==='music')return'https://music.163.com/#/search/m/?s='+q;if(a.cat==='food')return'https://www.dianping.com/search/keyword/1/0_'+q;if(a.cat==='outdoor')return'https://www.amap.com/search?query='+q;if(['learn','sport','create','chill'].includes(a.cat))return'https://search.bilibili.com/all?keyword='+q;if(a.cat==='social')return'https://www.damai.cn/';return'https://music.163.com/';}
+function confetti(){const cs=['#1E6FB8','#127A63','#A87518','#B85077','#7FB4EA'];for(let i=0;i<36;i++){const s=document.createElement('span');s.className='confetti';s.style.left=Math.random()*100+'vw';s.style.background=cs[i%cs.length];s.style.animationDelay=(Math.random()*.3)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2500);}}
+function finish(item,mode){
+  current=item;
+  document.getElementById('resultBox').style.display='block';
+  document.getElementById('catBadge').textContent=catName[item.cat];
+  document.getElementById('modeBadge').textContent=mode;
+  document.getElementById('proBadge').style.display=item.cost>=150?'inline-block':'none';
+  document.getElementById('newBadge').style.display=item.isNew?'inline-block':'none';
+  document.getElementById('resultTitle').textContent=item.title;
+  document.getElementById('metaTime').textContent='约 '+item.time+' 分钟';
+  document.getElementById('metaCost').textContent=item.cost?'约 '+item.cost+' 元':'不花钱';
+  document.getElementById('metaPeople').textContent=peopleName[state.people];
+  document.getElementById('resultWhy').textContent=item.why;
+  document.getElementById('rerollBtn').textContent=subscribed?'无限重抽':'换一个 ('+rerolls+')';
+  document.getElementById('goBtn').onclick=()=>item.cost>=150?alert('Pro 预览：支付接口尚未接入'):window.open(linkOf(item),'_blank','noopener');
+  document.getElementById('alts').innerHTML=pool.filter(x=>x.id!==item.id).slice(0,3).map(a=>'<div class="alt"><span>'+a.title+'</span><span>'+catName[a.cat]+' · '+a.time+' 分钟</span></div>').join('')||'<div class="alt"><span>没有更多匹配项</span></div>';
+  confetti();go(7);
+}
+function openGame(html){const st=document.getElementById('gameStage');st.innerHTML=html;st.classList.add('show');}
+function getPool(n){pool=candidates();return pool.slice(0,n||6);}
+function needPool(n){const p=getPool(n);if(!p.length){alert('当前条件没有匹配项，请放宽时间/预算/人数，或在第五步全选类型');go(6);return null;}return p;}
+const G={};
+G.direct=()=>{const p=needPool(7);if(p)finish(p[0],'直接推荐');};
+G.spin=()=>{const p=needPool(8);if(!p)return;openGame('<h3>命运转盘</h3><p>候选已排好，按下即定。</p><div class="wheel-wrap"><div class="pointer"></div><canvas id="wheel" width="280" height="280"></canvas></div><button class="btn primary" id="spinGo" style="width:100%">转一下</button>');const x=document.getElementById('wheel').getContext('2d'),n=p.length,colors=['#E6F1FB','#DAF2EA','#F9EBC8','#F8E3EC','#E8E6FA','#F1EFE8','#DCEBFA','#E4F2E9'];let ang=0;function draw(){x.clearRect(0,0,280,280);for(let i=0;i<n;i++){const st=-Math.PI/2+ang+i*2*Math.PI/n,en=st+2*Math.PI/n;x.beginPath();x.moveTo(140,140);x.arc(140,140,130,st,en);x.closePath();x.fillStyle=colors[i%colors.length];x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();x.save();x.translate(140,140);x.rotate(st+Math.PI/n);x.textAlign='right';x.fillStyle='#1B2738';x.font='12px sans-serif';x.fillText(p[i].short,118,4);x.restore();}x.beginPath();x.arc(140,140,16,0,Math.PI*2);x.fillStyle='#fff';x.fill();x.strokeStyle='#1E6FB8';x.stroke();}draw();document.getElementById('spinGo').onclick=function(){this.disabled=true;const idx=Math.floor(Math.random()*n),target=2*Math.PI*5-(idx+.5)*2*Math.PI/n,start=ang,t0=performance.now();function f(t){const q=Math.min(1,(t-t0)/2600),e=1-Math.pow(1-q,3);ang=start+(target-start)*e;draw();if(q<1)requestAnimationFrame(f);else finish(p[idx],'转盘决定');}requestAnimationFrame(f);};};
+G.box=()=>{const p=needPool(8);if(!p)return;const pick=p[Math.floor(Math.random()*p.length)];openGame('<h3>惊喜盲盒</h3><p>先猜里面是什么，再揭晓。</p><div class="box3d" id="bx">?</div><button class="btn primary" id="ob" style="width:100%">揭晓</button>');const bx=document.getElementById('bx');bx.onclick=()=>document.getElementById('ob').click();document.getElementById('ob').onclick=function(){if(!bx.classList.contains('flip')){bx.classList.add('flip');bx.textContent=pick.title;this.textContent='就它了';}else finish(pick,'盲盒决定');};};
+G.pk=()=>{const p=needPool(4);if(!p)return;if(p.length<2)return G.direct();let q=p.slice(1),ch=p[0];function r(){if(!q.length)return finish(ch,'PK 胜出');const c=q.shift();openGame('<h3>PK 淘汰</h3><p>二选一，点你更想做的。还剩 '+(q.length+1)+' 轮。</p><div class="pk"><button id="a">'+ch.title+'</button><button id="b">'+c.title+'</button></div>');document.getElementById('a').onclick=r;document.getElementById('b').onclick=()=>{ch=c;r();};}r();};
+G.draw=()=>{const p=needPool(6);if(!p)return;const sg=['上上签','中签','随缘签'],pk=[];for(let i=0;i<3;i++)pk.push({s:sg[i],a:p[Math.floor(Math.random()*p.length)]});openGame('<h3>抽签筒</h3><p>三支签，抽一支决定今晚。</p><div class="sticks">'+pk.map((x,i)=>'<div class="stick" data-i="'+i+'">'+x.s+'</div>').join('')+'</div>');document.querySelectorAll('.stick').forEach(s=>s.onclick=()=>finish(pk[Number(s.dataset.i)].a,'抽签 · '+pk[Number(s.dataset.i)].s));};
+G.card=()=>{const p=needPool(6);if(!p)return;const pick=p[Math.floor(Math.random()*p.length)],pr=[['SSR','深夜热血客'],['SSR','沉浸探险家'],['SR','独处充电者'],['SR','情绪整理师'],['R','松弛感玩家'],['R','城市游牧民']][Math.floor(Math.random()*6)];openGame('<h3>人设抽卡</h3><p>翻开看看今晚你是谁。</p><div class="cardflip" id="cf"><div class="cardflip-inner"><div class="face back">今晚干嘛<br>点击翻开</div><div class="face front"><div class="badge gold">'+pr[0]+'</div><div style="font-size:18px;font-weight:700;margin:10px 0">'+pr[1]+'</div><div style="font-size:12px;color:var(--muted)">'+pick.title+'</div></div></div></div><button class="btn primary" id="fg" style="width:100%">翻开卡片</button>');const f=()=>{const c=document.getElementById('cf');if(!c.classList.contains('on')){c.classList.add('on');document.getElementById('fg').textContent='就按这个人设过';}else finish(pick,'人设 · '+pr[1]);};document.getElementById('cf').onclick=f;document.getElementById('fg').onclick=f;};
+G.swipe=()=>{const p=needPool(6);if(!p)return;let i=0;function r(){if(i>=p.length)return finish(p[p.length-1],'心动滑卡');const a=p[i];openGame('<h3>心动滑卡</h3><p>第 '+(i+1)+' / '+p.length+' 张。喜欢就留下。</p><div class="box3d" style="cursor:default;font-size:15px">'+a.title+'</div><div class="pk"><button id="n">下一个</button><button id="y">心动，就它</button></div>');document.getElementById('n').onclick=()=>{i++;r();};document.getElementById('y').onclick=()=>finish(a,'心动滑卡');}r();};
+G.rps=()=>{const p=needPool(6);if(!p)return;openGame('<h3>猜拳决定</h3><p>赢了听推荐，输了听运气。</p><div class="rps"><button data-v="石头">石头</button><button data-v="剪刀">剪刀</button><button data-v="布">布</button></div><div id="out" style="font-size:13px;margin-top:14px;color:var(--muted)">选一个</div>');const w={石头:'剪刀',剪刀:'布',布:'石头'};document.querySelectorAll('.rps button').forEach(b=>b.onclick=()=>{const me=b.dataset.v,ai=['石头','剪刀','布'][Math.floor(Math.random()*3)];document.getElementById('out').textContent='你：'+me+' · 今晚：'+ai+(me===ai?' · 平局，再来':w[me]===ai?' · 你赢了':' · 你输了');if(me!==ai)setTimeout(()=>finish(w[me]===ai?p[0]:p[Math.floor(Math.random()*p.length)],'猜拳决定'),600);});};
+document.querySelectorAll('.game').forEach(g=>g.onclick=()=>G[g.dataset.game]());
+document.getElementById('rerollBtn').onclick=()=>{if(!subscribed&&rerolls<=0){alert('免费重抽已用完，订阅周报可解锁无限重抽');return;}if(!subscribed)rerolls--;const p=needPool(7);if(p)finish(p[0],'换了一个');};
+document.getElementById('againBtn').onclick=()=>go(0);
+document.getElementById('copyBtn').onclick=async()=>{if(!current)return;const t='今晚干嘛：'+current.title+'\n'+current.why+'\n约 '+current.time+' 分钟 · '+(current.cost?'约 '+current.cost+' 元':'不花钱');try{await navigator.clipboard.writeText(t);document.getElementById('copyBtn').textContent='已复制';setTimeout(()=>document.getElementById('copyBtn').textContent='复制文案',1400);}catch(e){alert('复制失败');}};
+async function subscribe(email,msgEl){
+  if(!cloud){msgEl.textContent='订阅暂不可用，请稍后重试。';return;}
+  try{
+    const {error}=await cloud.database.from('newsletter_subscribers').upsert({email:email,source:'wizard'},{ignoreDuplicates:true});
+    if(error)throw error;
+    subscribed=true;rerolls=999;msgEl.textContent='订阅成功，无限重抽已解锁。第 1 期准备好后会发给你。';
+    document.getElementById('rerollBtn').textContent='无限重抽';
+  }catch(e){msgEl.textContent='订阅失败，请稍后重试。';}
+}
+document.getElementById('subForm').onsubmit=e=>{e.preventDefault();const v=document.getElementById('emailInput').value.trim();if(v)subscribe(v,document.getElementById('subMsg'));};
+document.getElementById('subForm2').onsubmit=e=>{e.preventDefault();const v=document.getElementById('emailInput2').value.trim();if(v)subscribe(v,document.getElementById('subMsg2'));};
+</script>
+</body>
+</html>

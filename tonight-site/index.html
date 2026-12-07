@@ -8,17 +8,17 @@
 <meta name="keywords" content="今晚干嘛,今晚做什么,娱乐决策,片荒,游戏推荐,歌单推荐,周末计划,抽签,盲盒,转盘,今日周报,解压活动">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#EAF1F8">
-<link rel="canonical" href="https://tonight-do.app.workbuddy.host/?sharecode=IUKUPQHXXA">
+<link rel="canonical" href="https://hzyce.github.io/tonight-do/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="今晚干嘛">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:url" content="https://tonight-do.app.workbuddy.host/?sharecode=IUKUPQHXXA">
+<meta property="og:url" content="https://hzyce.github.io/tonight-do/">
 <meta property="og:title" content="今晚干嘛 - 30 秒决定今晚">
 <meta property="og:description" content="6 步画像 + 8 种决策方式，从 69 个具体活动里决定你的今晚。">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="今晚干嘛 - 30 秒决定今晚">
 <meta name="twitter:description" content="6 步画像 + 8 种决策方式，从 69 个具体活动里决定你的今晚。">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"今晚干嘛","url":"https://tonight-do.app.workbuddy.host/?sharecode=IUKUPQHXXA","description":"6 步画像与游戏化决策生成今晚活动方案","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"featureList":"命运转盘,盲盒,PK淘汰,抽签筒,人设抽卡,心动滑卡,猜拳决定,直接推荐,邮件周报"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"今晚干嘛","url":"https://hzyce.github.io/tonight-do/","description":"6 步画像与游戏化决策生成今晚活动方案","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"featureList":"命运转盘,盲盒,PK淘汰,抽签筒,人设抽卡,心动滑卡,猜拳决定,直接推荐,邮件周报"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"今晚干嘛是什么？","acceptedAnswer":{"@type":"Answer","text":"一个把娱乐选择成本降到 30 秒的交互式决策器。"}},{"@type":"Question","name":"有多少活动？","acceptedAnswer":{"@type":"Answer","text":"69 个具体活动，覆盖电影、体育、游戏、音乐、美食、轻学习、创作、社交、户外和放松。"}},{"@type":"Question","name":"今晚干嘛免费吗？","acceptedAnswer":{"@type":"Answer","text":"核心玩法免费，无需注册；Pro 是可选的高级层，目前为预览。"}},{"@type":"Question","name":"有哪些决策玩法？","acceptedAnswer":{"@type":"Answer","text":"命运转盘、惊喜盲盒、PK 淘汰、抽签筒、人设抽卡、心动滑卡、猜拳决定和直接推荐。"}},{"@type":"Question","name":"今晚周报是什么？","acceptedAnswer":{"@type":"Answer","text":"今晚周报，每周精选已验证的今晚方案与你的决策画像。"}}]}</script>
 <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <style>
@@ -52,6 +52,13 @@ h2.q{font-size:24px;margin:0 0 6px;letter-spacing:-.4px}.sub{font-size:12px;colo
 .qa{border-top:1px solid rgba(255,255,255,.8);padding:10px 0}.qa h4{font-size:13px;margin:0 0 4px}.qa p{font-size:12px;color:var(--muted);margin:0}
 .confetti{position:fixed;top:-18px;width:8px;height:14px;border-radius:2px;z-index:99;pointer-events:none;animation:fall 2.1s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
 .msg{font-size:12px;margin-top:10px;min-height:18px;color:var(--deep)}footer{text-align:center;font-size:11px;color:var(--muted);margin-top:24px}
+.blob{transition:background .9s ease,transform .9s ease}
+.hero h1{filter:drop-shadow(0 8px 20px rgba(30,100,170,.14))}
+.streak{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,rgba(255,244,214,.85),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.9)}
+.streak b{font-size:20px;color:#8A620D;line-height:1}.streak span{font-size:12px;color:#6B5B34}
+.medals{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.medal{font-size:11px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);color:#8A620D;box-shadow:0 3px 8px rgba(120,85,20,.08)}.medal.locked{opacity:.38;filter:grayscale(.7)}
+.history{margin-top:14px}.history h3{font-size:12px;color:var(--muted);margin:0 0 8px}.hist{display:flex;gap:6px;flex-wrap:wrap}.hist span{font-size:11px;padding:5px 9px;border-radius:10px;background:rgba(255,255,255,.62);color:var(--muted)}
+.btn.replay{background:linear-gradient(180deg,#F6DFA6,#D9AC4C);color:#4A3405}
 @media(max-width:620px){.games{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:31px}h2.q{font-size:20px}.card{padding:22px}}
 </style>
 </head>
@@ -129,8 +136,11 @@ h2.q{font-size:24px;margin:0 0 6px;letter-spacing:-.4px}.sub{font-size:12px;colo
       <h2 class="result-title" id="resultTitle"></h2>
       <div class="meta"><span id="metaTime"></span><span id="metaCost"></span><span id="metaPeople"></span></div>
       <div class="why"><b>为什么适合今晚：</b><span id="resultWhy"></span></div>
-      <div class="actions"><button class="btn primary" id="goBtn">一键开始</button><button class="btn" id="rerollBtn">换一个</button><button class="btn" id="copyBtn">复制文案</button></div>
+      <div class="actions"><button class="btn primary" id="goBtn">一键开始</button><button class="btn" id="rerollBtn">换一个</button><button class="btn" id="copyBtn">复制文案</button><button class="btn replay" id="quickAgain">换个玩法再来</button></div>
       <div class="alts"><h3 style="font-size:12px;color:var(--muted)">备选方案</h3><div id="alts"></div></div>
+      <div class="streak"><b id="streakDays">1</b><span>天连续决定 · 今晚已做 <b id="todayCount">1</b> 次选择</span></div>
+      <div class="medals" id="medals"></div>
+      <div class="history"><h3>最近的决定</h3><div class="hist" id="hist"></div></div>
       <div class="news">
         <h3>把这张决定卡寄到邮箱</h3>
         <p>订阅《今晚周报》：每周 5 个已验证方案 + 你的决策画像。订阅即解锁无限重抽。</p>
@@ -184,6 +194,7 @@ function setChip(group,value){
   g.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));t.classList.add('on');
   if(group==='cats')state.cats=new Set([...g.querySelectorAll('.chip.on')].map(c=>c.dataset.value));
   else state[group]=(group==='time'||group==='budget')?Number(value):value;
+  if(group==='mood')paintMood(value);
 }
 document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{
   const c=e.target.closest('.chip');if(!c)return;const k=g.dataset.group;
@@ -208,6 +219,23 @@ function candidates(){
   }).filter(Boolean).sort((a,b)=>b.score-a.score);
 }
 function linkOf(a){const q=encodeURIComponent(a.q||a.title);if(a.cat==='movie')return'https://search.douban.com/movie/subject_search?search_text='+q;if(a.cat==='game')return'https://store.steampowered.com/search/?term='+q;if(a.cat==='music')return'https://music.163.com/#/search/m/?s='+q;if(a.cat==='food')return'https://www.dianping.com/search/keyword/1/0_'+q;if(a.cat==='outdoor')return'https://www.amap.com/search?query='+q;if(['learn','sport','create','chill'].includes(a.cat))return'https://search.bilibili.com/all?keyword='+q;if(a.cat==='social')return'https://www.damai.cn/';return'https://music.163.com/';}
+const LS={get(k,d){try{const v=localStorage.getItem('td_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('td_'+k,JSON.stringify(v))}catch(e){}}};
+function dayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function dayNum(s){if(!s)return -1;const p=s.split('-').map(Number);return Math.floor(Date.UTC(p[0],p[1]-1,p[2])/86400000)}
+const moodPalette={relax:['#83B5E8','#A9D9C9','#EBC9D8'],excited:['#FFB09E','#FFD98E','#FFC3E4'],focus:['#8FA8F0','#A9D9C9','#D6C9F5'],down:['#A8C4E6','#C9D9E8','#DCD4E8'],warm:['#F7C9B4','#F6E0A8','#E9C9D8'],angry:['#F3A9A0','#F6C89E','#E8B6C8'],scared:['#9BA8D8','#B9A8E0','#E4C9E0']};
+function paintMood(v){const c=moodPalette[v];if(!c)return;document.querySelectorAll('.blob').forEach((b,i)=>b.style.background=c[i%c.length]);}
+function renderStreak(mode){
+  const st=LS.get('streak',{days:0,last:'',count:0});const k=dayKey(),dn=dayNum(k),last=dayNum(st.last);
+  if(last===dn)st.count=(st.count||0)+1;else if(last===dn-1){st.days=(st.days||0)+1;st.count=1}else{st.days=1;st.count=1}
+  st.last=k;LS.set('streak',st);
+  document.getElementById('streakDays').textContent=st.days;
+  document.getElementById('todayCount').textContent=st.count;
+  const h=LS.get('hist',[]);h.unshift({t:current.title,m:mode});LS.set('hist',h.slice(0,8));
+  document.getElementById('hist').innerHTML=h.slice(0,4).map(x=>'<span>'+x.t+'</span>').join('');
+  const hour=new Date().getHours();
+  const ms=[['第一次决定',true],['转盘玩家',/转盘/.test(mode)],['连续 3 天',st.days>=3],['夜猫子',hour>=22],['收藏家',h.length>=5]];
+  document.getElementById('medals').innerHTML=ms.map(m=>'<span class="medal'+(m[1]?'':' locked')+'">'+m[0]+'</span>').join('');
+}
 function confetti(){const cs=['#1E6FB8','#127A63','#A87518','#B85077','#7FB4EA'];for(let i=0;i<36;i++){const s=document.createElement('span');s.className='confetti';s.style.left=Math.random()*100+'vw';s.style.background=cs[i%cs.length];s.style.animationDelay=(Math.random()*.3)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2500);}}
 function finish(item,mode){
   current=item;
@@ -224,7 +252,7 @@ function finish(item,mode){
   document.getElementById('rerollBtn').textContent=subscribed?'无限重抽':'换一个 ('+rerolls+')';
   document.getElementById('goBtn').onclick=()=>item.cost>=150?alert('Pro 预览：支付接口尚未接入'):window.open(linkOf(item),'_blank','noopener');
   document.getElementById('alts').innerHTML=pool.filter(x=>x.id!==item.id).slice(0,3).map(a=>'<div class="alt"><span>'+a.title+'</span><span>'+catName[a.cat]+' · '+a.time+' 分钟</span></div>').join('')||'<div class="alt"><span>没有更多匹配项</span></div>';
-  confetti();go(7);
+  confetti();renderStreak(mode);go(7);
 }
 function openGame(html){const st=document.getElementById('gameStage');st.innerHTML=html;st.classList.add('show');}
 function getPool(n){pool=candidates();return pool.slice(0,n||6);}
@@ -241,6 +269,7 @@ G.rps=()=>{const p=needPool(6);if(!p)return;openGame('<h3>猜拳决定</h3><p>�
 document.querySelectorAll('.game').forEach(g=>g.onclick=()=>G[g.dataset.game]());
 document.getElementById('rerollBtn').onclick=()=>{if(!subscribed&&rerolls<=0){alert('免费重抽已用完，订阅周报可解锁无限重抽');return;}if(!subscribed)rerolls--;const p=needPool(7);if(p)finish(p[0],'换了一个');};
 document.getElementById('againBtn').onclick=()=>go(0);
+document.getElementById('quickAgain').onclick=()=>{const st=document.getElementById('gameStage');st.classList.remove('show');st.innerHTML='';go(6);};
 document.getElementById('copyBtn').onclick=async()=>{if(!current)return;const t='今晚干嘛：'+current.title+'\n'+current.why+'\n约 '+current.time+' 分钟 · '+(current.cost?'约 '+current.cost+' 元':'不花钱');try{await navigator.clipboard.writeText(t);document.getElementById('copyBtn').textContent='已复制';setTimeout(()=>document.getElementById('copyBtn').textContent='复制文案',1400);}catch(e){alert('复制失败');}};
 async function subscribe(email,msgEl){
   if(!cloud){msgEl.textContent='订阅暂不可用，请稍后重试。';return;}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hzyce.github.io/tonight-do/sitemap.xml
